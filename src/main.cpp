@@ -130,7 +130,6 @@ public:
     bool setDetails(const string& id, const string& reader,
                     const string& title, const string& author,
                     const string& challenge, int read, int total) {
-        if (entryId.empty() && !id.empty()) ++totalEntries;
         entryId = id;
         readerName = reader;
         bookTitle = title;
@@ -168,6 +167,12 @@ public:
     bool operator==(const ReadingEntry& other) const {
         return entryId == other.entryId;
     }
+
+    bool operator==(const string& id) const {
+        return entryId == id;
+    }
+
+    static void noteEntryCreated() { ++totalEntries; }
 
     bool operator<(const ReadingEntry& other) const {
         return bookTitle < other.bookTitle;
@@ -318,9 +323,12 @@ bool validEntry(const ReadingEntry& entry) {
 }
 
 ReadingEntry* createEntry(const string& type) {
-    if (type == "PRINTED") return new PrintedBookEntry();
-    if (type == "DIGITAL") return new DigitalBookEntry();
-    return new ReadingEntry();
+    ReadingEntry* entry = NULL;
+    if (type == "PRINTED") entry = new PrintedBookEntry();
+    else if (type == "DIGITAL") entry = new DigitalBookEntry();
+    else entry = new ReadingEntry();
+    ReadingEntry::noteEntryCreated();
+    return entry;
 }
 
 bool writeHeader(ostream& out) {
@@ -563,10 +571,8 @@ bool updateRecordAtPosition(streamoff position, const ReadingEntry& entry) {
 }
 
 int findEntryIndex(ReadingEntry* const entries[], int count, const string& id) {
-    ReadingEntry key;
-    key.setDetails(id, "", "", "", "", 0, 1);
     for (int i = 0; i < count; ++i) {
-        if (*entries[i] == key) return i;
+        if (*entries[i] == id) return i;
     }
     return -1;
 }
