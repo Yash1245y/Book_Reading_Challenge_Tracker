@@ -296,12 +296,12 @@ istream& operator>>(istream& in, ReadingEntry& entry) {
 }
 
 bool validFieldLengths(const ReadingEntry& entry) {
-    return entry.getEntryId().size() < sizeof(ReadingEntryRecord::entryId) &&
-           entry.getReaderName().size() < sizeof(ReadingEntryRecord::readerName) &&
-           entry.getBookTitle().size() < sizeof(ReadingEntryRecord::bookTitle) &&
-           entry.getAuthorName().size() < sizeof(ReadingEntryRecord::authorName) &&
-           entry.getChallengeName().size() < sizeof(ReadingEntryRecord::challengeName) &&
-           entry.getExtraInfo().size() < sizeof(ReadingEntryRecord::extraInfo);
+    return entry.getEntryId().size() < sizeof(((ReadingEntryRecord*)0)->entryId) &&
+           entry.getReaderName().size() < sizeof(((ReadingEntryRecord*)0)->readerName) &&
+           entry.getBookTitle().size() < sizeof(((ReadingEntryRecord*)0)->bookTitle) &&
+           entry.getAuthorName().size() < sizeof(((ReadingEntryRecord*)0)->authorName) &&
+           entry.getChallengeName().size() < sizeof(((ReadingEntryRecord*)0)->challengeName) &&
+           entry.getExtraInfo().size() < sizeof(((ReadingEntryRecord*)0)->extraInfo);
 }
 
 bool validEntry(const ReadingEntry& entry) {
@@ -389,7 +389,7 @@ bool recordToEntry(const ReadingEntryRecord& record, ReadingEntry*& entry) {
     return true;
 }
 
-bool saveAllEntries(const ReadingEntry* const entries[], int count) {
+bool saveAllEntries(ReadingEntry* const entries[], int count) {
     if (count < 0 || count > MAX_BOOKS) return false;
 
     ofstream output(TEMP_FILE, ios::binary | ios::trunc);
