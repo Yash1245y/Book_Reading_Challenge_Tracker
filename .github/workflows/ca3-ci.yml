@@ -1,0 +1,18 @@
+name: CAP455 CA3 Build and Tests
+
+on:
+  push:
+    branches:
+      - ca3-inheritance-operators-update-delete
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build application and run CA3 tests
+        run: bash tests/run_ca3_tests.sh
