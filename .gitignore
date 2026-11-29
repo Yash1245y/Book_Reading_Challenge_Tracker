@@ -1,0 +1,8 @@
+/build/
+/book_tracker
+/book_tracker.exe
+/src/main.exe
+/tests/book_tracker
+*.o
+*.tmp
+*.bak
