@@ -2,6 +2,10 @@
 
 A menu-driven C++ console application for tracking reading progress in printed and digital books. This repository carries the same CAP455 minor project forward from CA1 and CA2 into CA3.
 
+## Cumulative project report
+
+The complete CA1–CA3 development report is available at [docs/Book_Reading_Challenge_Tracker_CA3_Report.md](docs/Book_Reading_Challenge_Tracker_CA3_Report.md). It documents the original in-memory CA1 tracker, the CA2 binary persistence extension, the CA3 inheritance and polymorphism upgrade, comparative analysis, testing and submission evidence.
+
 ## CA3 features
 
 - Inheritance: ReadingEntry base class with PrintedBookEntry and DigitalBookEntry derived classes.
