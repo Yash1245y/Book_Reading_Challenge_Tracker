@@ -46,7 +46,7 @@ This builds the application and operator test harness, verifies persistence and 
 
 - src/main.cpp — application source.
 - data/ — versioned runtime binary data file.
-- docs/ — CA1/CA2 documents plus CA3 report, design and review notes.
+- docs/ — CA1/CA2 documents plus CA3 report, class design, CA2 review, viva guide and submission checklist.
 - tests/ — CA1/CA2 records plus CA3 test harness, script and edge-case matrix.
 - .github/workflows/ — automated C++ build and test workflow.
 
